@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Flail Party</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:Lilita;src:url(data:font/woff2;base64,__FONT__) format("woff2")}
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:#1a0b3a;overflow:hidden;font-family:Lilita,"Arial Black",sans-serif;color:#2a1650}
+#stage{position:fixed;inset:0;margin:auto;width:min(100vw,177.78vh);height:min(100vh,56.25vw);overflow:hidden;background:#1a0b3a}
+#cam{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.01}
+#gl,#cv{position:absolute;inset:0;width:100%;height:100%}
+#start{position:absolute;inset:0;background:#ffd21f;display:flex;align-items:center;padding:0 6%;gap:4%;background-image:repeating-conic-gradient(from 0deg at 78% 50%,#ffd21f 0 10deg,#ffc400 10deg 20deg)}
+#start h1{font-size:clamp(44px,8.4vw,140px);line-height:.86;margin:0 0 .22em;color:#fff;-webkit-text-stroke:.14em #2a1650;paint-order:stroke fill;font-weight:400}
+#start ul{font-size:clamp(14px,1.55vw,24px);line-height:1.35;margin:0 0 .9em;padding-left:1.1em;max-width:31em}
+#start button{font:inherit;font-size:clamp(20px,2.5vw,40px);padding:.45em 1em;border:.14em solid #2a1650;border-radius:.6em;background:#ff4f79;color:#fff;cursor:pointer;box-shadow:0 .16em 0 #2a1650;margin:0 .3em .4em 0}
+#start button:hover{transform:translateY(-2px)}#start button:focus-visible,input:focus-visible{outline:5px solid #fff}#start button:disabled{background:#8d7bb0;cursor:default}
+#start button.alt{background:#fff;color:#2a1650;font-size:clamp(15px,1.6vw,25px)}
+.opt{display:flex;flex-wrap:wrap;gap:.5em 1em;align-items:center;font-size:clamp(14px,1.45vw,22px);margin-bottom:1em}.opt input[type=text]{font:inherit;width:9em;padding:.35em .6em;border:.16em solid #2a1650;border-radius:.6em;background:#fff;color:#2a1650}.opt input[type=checkbox]{width:1.3em;height:1.3em;accent-color:#ff4f79;vertical-align:-.25em}
+#msg{font-size:clamp(14px,1.5vw,24px);min-height:2.6em;margin-top:.5em;max-width:32em}
+#pair:not([hidden]){display:flex;gap:1.5em;align-items:center;font-size:clamp(17px,2vw,32px);line-height:1.3}#qr{flex:none;width:min(21vw,38vh);background:#fff;border:.2em solid #2a1650;border-radius:.6em;padding:.5em}#qr svg{display:block;width:100%;height:auto}
+#art{flex:none;width:32%}select{font:inherit;font-size:16px;padding:.4em;border:3px solid #2a1650;border-radius:10px;margin-top:8px;max-width:100%}
+#phone{position:fixed;inset:0;background:#19c8c0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px;padding:24px;font-size:22px;line-height:1.25}#phone[hidden]{display:none}#phone video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#2a1650}#phone>*:not(video){position:relative}#phone h2{font-weight:400;font-size:40px;line-height:1;margin:0;color:#fff;-webkit-text-stroke:7px #2a1650;paint-order:stroke fill}#phone p{margin:0;background:#fff;border:4px solid #2a1650;border-radius:16px;padding:10px 16px;max-width:22em}#phone button{font:inherit;font-size:24px;min-height:52px;padding:8px 22px;border:5px solid #2a1650;border-radius:18px;background:#ff4f79;color:#fff}#phone button.s{background:#fff;color:#2a1650;font-size:17px}#phone.live{justify-content:flex-end}#phone.live h2{display:none}
+</style></head><body>
+<div id="stage"><video id="cam" playsinline muted autoplay></video><canvas id="gl" width="1920" height="1080"></canvas><canvas id="cv" width="1920" height="1080"></canvas>
+<div id="start"><div style="flex:1"><h1>Flail<br>Party</h1>
+<div id="intro"><ul><li>Show this screen on your TV.</li><li>Stand your phone sideways at the middle of the TV, screen facing you.</li><li>Stand 2 to 3 m back, with a light in front of you.</li><li>Clear the floor. You will swing your arms.</li></ul>
+<div class="opt"><input type="text" id="n1" maxlength="14" placeholder="Player 1 name" aria-label="Player 1 name"><input type="text" id="n2" maxlength="14" placeholder="Player 2 name" aria-label="Player 2 name"><label><input type="checkbox" id="ov"> Presenter voice</label><label><input type="checkbox" id="ow"> 3D worlds behind you</label></div>
+<button id="gophone">Use my phone</button> <button id="go" class="alt">Use laptop webcam</button></div>
+<div id="pair" hidden><div id="qr"></div><p>Scan this with your phone camera.<br>Both need the same Wi-Fi.</p></div><div id="msg" role="status"></div><select id="cams" hidden aria-label="Camera"></select></div>
+<svg id="art" viewBox="0 0 300 380" aria-hidden="true"><g stroke="#2a1650" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"><path d="M105 225 60 160 38 80M195 225l55-40 8-85" fill="none" stroke-width="40"/><path d="M105 225 60 160 38 80M195 225l55-40 8-85" fill="none" stroke="#ff4f79" stroke-width="24"/><path d="M125 330 105 372M178 330l34 36" fill="none" stroke-width="40"/><path d="M125 330 105 372M178 330l34 36" fill="none" stroke="#3b6cff" stroke-width="24"/><rect x="98" y="200" width="105" height="140" rx="38" fill="#ff4f79"/><circle cx="150" cy="140" r="56" fill="#ffe3c7"/><path d="M108 100 168 14l28 88q-44-24-88-2z" fill="#19c8c0"/><circle cx="36" cy="66" r="30" fill="#fff"/><circle cx="260" cy="86" r="30" fill="#fff"/><path d="M122 152q28 44 56 0z" fill="#fff"/></g><circle cx="130" cy="130" r="8" fill="#2a1650"/><circle cx="170" cy="130" r="8" fill="#2a1650"/></svg></div></div>
+<div id="phone" hidden><video id="pv" playsinline muted autoplay></video><h2>Flail Party<br>camera</h2><p id="pm">This phone films you. The video goes straight to your laptop.</p><button id="pgo">Start camera</button><button id="pflip" class="s" hidden>Switch camera</button></div>
+<script>__QR__</script>
+<script>__JS__</script></body></html>
