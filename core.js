@@ -7,7 +7,7 @@ export const V=(a=1,b)=>b===undefined?Math.random()*a:a+Math.random()*(b-a),vpic
 export const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),hyp=Math.hypot,lerp=(a,b,t)=>a+(b-a)*t,ease=t=>1-(1-clamp(t,0,1))**3,smooth=t=>{t=clamp(t,0,1);return t*t*(3-2*t)};
 export const segD=(px,py,ax,ay,bx,by)=>{const dx=bx-ax,dy=by-ay,t=clamp(((px-ax)*dx+(py-ay)*dy)/(dx*dx+dy*dy||1),0,1);return hyp(px-ax-dx*t,py-ay-dy*t)};
 /* ---------- save ---------- */
-const DEF={coins:0,stars:{},best:{},owned:['party','white','out0'],hat:'party',glove:'white',out:'out0',names:['',''],voice:true,world:true,ep:0,pool:[],blitz:0,season:0,story:{ch:0,i:0,done:0}};
+const DEF={coins:0,stars:{},best:{},owned:['party','white','out0'],hat:'party',glove:'white',out:'out0',names:['',''],world:true,ep:0,pool:[],blitz:0,season:0,story:{ch:0,i:0,done:0}};
 export const SV={...DEF};try{Object.assign(SV,JSON.parse(localStorage.getItem('flail2')||'{}'))}catch{}
 export const save=()=>{try{localStorage.setItem('flail2',JSON.stringify(SV))}catch{}};
 /* ---------- sound ---------- */
@@ -41,11 +41,11 @@ export const music={tr:null,next:0,i:0,bpm:120,t0:0,fake:0,play(n,k=1){if(this.n
    if(full||s%4==0){const q=this.pl[bar][s];if(q!=null&&(i>>6)%4!=3){tone(mid(deg(q)+24),.2,{type:T.w,v:T.w=='sine'||T.w=='triangle'?.15:.065,at,bus});}}
    if((i>>6)%4==3&&s%2==0)tone(mid(deg(ch+[0,2,4,7,4,2,4,2][s/2])+24),.12,{type:'triangle',v:.09,at,bus});
    this.next+=st}}};
-/* ---------- presenter voice ---------- */
-let vo,vm;const pickVoice=male=>{try{const v=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang));const want=male?['Ryan','Thomas','Guy','Christopher','Eric','Andrew','Brian','Google UK English Male','George','David','Mark']:['Sonia','Libby','Ava','Emma','Aria','Jenny','Michelle','Google UK English Female','Hazel','Zira'];for(const w of want){const x=v.find(q=>q.name.includes(w)&&/Natural|Online|Google/.test(q.name))||v.find(q=>q.name.includes(w));if(x)return x}return v[0]}catch{}};
-export const talk={text:'',t:0,until:0,q:0,who:null};
-export function say(text,force,who){if(!force&&talk.t<talk.until-.3)return false;talk.text=text;talk.who=who||null;talk.q++;const id=talk.q,est=1+text.length/15;talk.until=talk.t+est;try{speechSynthesis.cancel();if(SV.voice&&AU.A){vo=vo||pickVoice();vm=vm||pickVoice(1);const u=new SpeechSynthesisUtterance(text.replace(/[*_]/g,'')),v=who?.male?vm:vo;if(v)u.voice=v;u.rate=who?.rate||1.07;u.pitch=who?.pitch||1.12;u.volume=1;u.onstart=()=>{if(id==talk.q){music.duck(1);talk.until=talk.t+est+.8}};u.onend=()=>{if(id==talk.q){talk.until=Math.min(talk.until,talk.t+.5);music.duck(0)}};u.onerror=()=>music.duck(0);speechSynthesis.speak(u)}}catch{}return true}
-export const hush=()=>{try{speechSynthesis.cancel()}catch{}talk.until=0;music.duck(0)};
+/* ---------- presenter text ---------- */
+// text appears letter by letter; end = typing done, until = bubble goes away
+export const CPS=46,talk={text:'',t:0,t0:0,end:0,until:0,q:0,who:null,get n(){return Math.max(0,Math.floor((this.t-this.t0)*CPS))}};
+export function say(text,force,who){if(!force&&talk.t<talk.until-.3)return false;talk.text=text;talk.who=who||null;talk.q++;talk.t0=talk.t;talk.end=talk.t+text.length/CPS;talk.until=talk.end+.9+text.length/70;return true}
+export const hush=()=>{talk.until=talk.end=0};
 /* ---------- body ---------- */
 export const MW=160,MH=90;
 export const B={p:[],ok:false,seen:-9,U:170,torso:270,ua:160,fa:170,tw:80,x:800,sy:330,ny:210,hy:600,noise:.2,motion:0,hands:[],lastT:0,nose:{x:800,y:210},sh:{x:800,y:330},hip:{x:800,y:600},lean:0,duck:0,jump:0,grid:new Uint8Array(MW*MH),hasMask:false,roll:0};
@@ -55,7 +55,7 @@ export function feed(p,t){if(!p){B.ok=B.ok&&CK.t-B.seen<.4;return}
  B.sh=m(11,12);B.hip=m(23,24);B.nose=p[0];B.ear=m(7,8);B.mouth=m(9,10);const a=Math.atan2(p[7].y-p[8].y,p[7].x-p[8].x);B.roll=Math.abs(a)>1.57?a-Math.PI*Math.sign(a):a;
  B.ok=p[11].v>.4&&p[12].v>.4&&p[0].v>.3;if(B.ok)B.seen=CK.t;
  if(old.length){let s=0,n=0;for(const i of KEY)if(p[i].v>.5&&old[i].v>.5){s+=Math.min(12,hyp(p[i].x-old[i].x,p[i].y-old[i].y)/B.U/dt);n++}if(n)B.motion+=(s/n-B.motion)*.35}
- B.hands=[[15,19],[16,20]].map(([w,f],i)=>{const a=p[w],b=p[f],h={x:a.x+(b.x-a.x)*.7,y:a.y+(b.y-a.y)*.7,ok:a.v>.35},q=B.hands[i],had=q&&q.ok;h.px=had?q.x:h.x;h.py=had?q.y:h.y;h.vx=(h.x-h.px)/dt;h.vy=(h.y-h.py)/dt;h.sp=hyp(h.vx,h.vy)/B.U;h.el=p[13+i];h.s=p[11+i];h.i=i;return h});
+ B.hands=[[15,19],[16,20]].map(([w,f],i)=>{const a=p[w],b=p[f],h={x:a.x+(b.x-a.x)*.7,y:a.y+(b.y-a.y)*.7,ok:a.v>.35},q=B.hands[i],had=q&&q.ok;h.px=had?q.x:h.x;h.py=had?q.y:h.y;h.vx=(h.x-h.px)/dt;h.vy=(h.y-h.py)/dt;h.sp=hyp(h.vx,h.vy)/B.U;{const l=Math.min(.1,.6*B.U/Math.max(1,hyp(h.vx,h.vy)));h.qx=h.x+h.vx*l;h.qy=h.y+h.vy*l}if(h.ok)h.seen=CK.t;else h.seen=q?.seen??-9;h.el=p[13+i];h.s=p[11+i];h.i=i;return h});
  B.p=p;B.lean=(B.sh.x-B.x)/B.U;const dy=(B.sh.y-B.sy)/B.U;B.duck=Math.max(0,dy,(p[0].y-B.ny)/B.U*.9);B.jump=Math.max(0,-dy);B.fresh=true}
 let samp=[];export const clearSamp=()=>{samp=[]};
 export function sample(){const p=B.p,d=(a,b)=>hyp(p[a].x-p[b].x,p[a].y-p[b].y);samp.push({sw:Math.abs(p[11].x-p[12].x),to:B.hip.y-B.sh.y,ua:(d(11,13)+d(12,14))/2,fa:(d(13,15)+d(14,16))/2,x:B.sh.x,sy:B.sh.y,ny:p[0].y,hy:B.hip.y,m:B.motion,tw:torsoW()});if(samp.length>30)samp.shift()}

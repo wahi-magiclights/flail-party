@@ -6,7 +6,7 @@ Play: https://wahi-magiclights.github.io/flail-party/ (use Microsoft Edge on the
 
 | File | What it holds |
 |---|---|
-| core.js | maths, saving, sound, music, presenter voice, body data |
+| core.js | maths, saving, sound, music, presenter text, body data |
 | tracker.js, worker.js | body tracking and cut-out mask |
 | kit.js | 3D models |
 | gfx.js | renderer, worlds, outfits, presenter |
