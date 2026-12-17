@@ -1,5 +1,5 @@
 // Shared helpers: maths, saving, sound, voice, body data
-export const W=1600,H=900,INK='#2a1650',PINK='#ff4f79',YEL='#ffd21f',TEAL='#19c8c0',BLUE='#3b6cff',GRN='#3ddc6b',ORG='#ff8a1f',RED='#ff2040',PUR='#8a4dff',TAU=Math.PI*2;
+export const W=1600,H=900,INK='#43278f',PINK='#ff4f79',YEL='#ffd21f',TEAL='#19c8c0',BLUE='#3b6cff',GRN='#3ddc6b',ORG='#ff8a1f',RED='#ff2040',PUR='#8a4dff',TAU=Math.PI*2;
 let seed=1;export const setSeed=s=>{seed=s>>>0||1};
 const rnd=()=>{seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 export const R=(a=1,b)=>b===undefined?rnd()*a:a+rnd()*(b-a),pick=a=>a[rnd()*a.length|0],shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=rnd()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};

@@ -19,4 +19,4 @@ Play: https://wahi-magiclights.github.io/flail-party/ (use Microsoft Edge on the
 | main.js | show, duel, blitz, menus, camera, phone pairing |
 | sim.mjs, simpage.js, bots.js | simulated player for testing |
 
-Build: `npm i three@0.170.0 esbuild @mediapipe/tasks-vision@0.10.14 qrcode-generator @fontsource/lilita-one && node build.mjs`, then copy `dist/index.html` over `index.html`.
+Build: `npm i three@0.170.0 esbuild @mediapipe/tasks-vision@0.10.14 qrcode-generator @fontsource/titan-one @fontsource/fredoka && node build.mjs`, then copy `dist/index.html` over `index.html`.
