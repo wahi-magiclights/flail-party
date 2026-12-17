@@ -7,7 +7,7 @@ export const V=(a=1,b)=>b===undefined?Math.random()*a:a+Math.random()*(b-a),vpic
 export const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),hyp=Math.hypot,lerp=(a,b,t)=>a+(b-a)*t,ease=t=>1-(1-clamp(t,0,1))**3,smooth=t=>{t=clamp(t,0,1);return t*t*(3-2*t)};
 export const segD=(px,py,ax,ay,bx,by)=>{const dx=bx-ax,dy=by-ay,t=clamp(((px-ax)*dx+(py-ay)*dy)/(dx*dx+dy*dy||1),0,1);return hyp(px-ax-dx*t,py-ay-dy*t)};
 /* ---------- save ---------- */
-const DEF={coins:0,stars:{},best:{},owned:['party','white','out0'],hat:'party',glove:'white',out:'out0',names:['',''],voice:true,world:true,ep:0,pool:[],blitz:0,season:0};
+const DEF={coins:0,stars:{},best:{},owned:['party','white','out0'],hat:'party',glove:'white',out:'out0',names:['',''],voice:true,world:true,ep:0,pool:[],blitz:0,season:0,story:{ch:0,i:0,done:0}};
 export const SV={...DEF};try{Object.assign(SV,JSON.parse(localStorage.getItem('flail2')||'{}'))}catch{}
 export const save=()=>{try{localStorage.setItem('flail2',JSON.stringify(SV))}catch{}};
 /* ---------- sound ---------- */
@@ -42,9 +42,9 @@ export const music={tr:null,next:0,i:0,bpm:120,t0:0,fake:0,play(n,k=1){if(this.n
    if((i>>6)%4==3&&s%2==0)tone(mid(deg(ch+[0,2,4,7,4,2,4,2][s/2])+24),.12,{type:'triangle',v:.09,at,bus});
    this.next+=st}}};
 /* ---------- presenter voice ---------- */
-let vo;const pickVoice=()=>{try{const v=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang));const want=['Sonia','Libby','Ava','Emma','Aria','Jenny','Michelle','Google UK English Female','Hazel','Zira'];for(const w of want){const x=v.find(q=>q.name.includes(w)&&/Natural|Online|Google/.test(q.name))||v.find(q=>q.name.includes(w));if(x)return x}return v[0]}catch{}};
-export const talk={text:'',t:0,until:0,q:0};
-export function say(text,force){if(!force&&talk.t<talk.until-.3)return false;talk.text=text;talk.q++;const id=talk.q,est=1+text.length/15;talk.until=talk.t+est;try{speechSynthesis.cancel();if(SV.voice&&AU.A){vo=vo||pickVoice();const u=new SpeechSynthesisUtterance(text.replace(/[*_]/g,''));if(vo)u.voice=vo;u.rate=1.07;u.pitch=1.12;u.volume=1;u.onstart=()=>{if(id==talk.q){music.duck(1);talk.until=talk.t+est+.8}};u.onend=()=>{if(id==talk.q){talk.until=Math.min(talk.until,talk.t+.5);music.duck(0)}};u.onerror=()=>music.duck(0);speechSynthesis.speak(u)}}catch{}return true}
+let vo,vm;const pickVoice=male=>{try{const v=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang));const want=male?['Ryan','Thomas','Guy','Christopher','Eric','Andrew','Brian','Google UK English Male','George','David','Mark']:['Sonia','Libby','Ava','Emma','Aria','Jenny','Michelle','Google UK English Female','Hazel','Zira'];for(const w of want){const x=v.find(q=>q.name.includes(w)&&/Natural|Online|Google/.test(q.name))||v.find(q=>q.name.includes(w));if(x)return x}return v[0]}catch{}};
+export const talk={text:'',t:0,until:0,q:0,who:null};
+export function say(text,force,who){if(!force&&talk.t<talk.until-.3)return false;talk.text=text;talk.who=who||null;talk.q++;const id=talk.q,est=1+text.length/15;talk.until=talk.t+est;try{speechSynthesis.cancel();if(SV.voice&&AU.A){vo=vo||pickVoice();vm=vm||pickVoice(1);const u=new SpeechSynthesisUtterance(text.replace(/[*_]/g,'')),v=who?.male?vm:vo;if(v)u.voice=v;u.rate=who?.rate||1.07;u.pitch=who?.pitch||1.12;u.volume=1;u.onstart=()=>{if(id==talk.q){music.duck(1);talk.until=talk.t+est+.8}};u.onend=()=>{if(id==talk.q){talk.until=Math.min(talk.until,talk.t+.5);music.duck(0)}};u.onerror=()=>music.duck(0);speechSynthesis.speak(u)}}catch{}return true}
 export const hush=()=>{try{speechSynthesis.cancel()}catch{}talk.until=0;music.duck(0)};
 /* ---------- body ---------- */
 export const MW=160,MH=90;

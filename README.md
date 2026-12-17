@@ -12,8 +12,9 @@ Play: https://wahi-magiclights.github.io/flail-party/ (use Microsoft Edge on the
 | gfx.js | renderer, worlds, outfits, presenter |
 | ui.js | 2D drawing, effects, the `Round` object |
 | games1.js, games2.js | the 27 mini games |
-| games3.js | the 3 bosses |
-| gags.js, script.js | comedy interruptions, news ticker, presenter lines |
+| games3.js | the 4 bosses |
+| story.js | story mode script and cast |
+| gags.js, script.js | comedy interruptions, parody news ticker, presenter lines |
 | stars.js | scores needed for stars |
 | main.js | show, duel, blitz, menus, camera, phone pairing |
 | sim.mjs, simpage.js, bots.js | simulated player for testing |
