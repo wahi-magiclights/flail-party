@@ -8,7 +8,8 @@ export const VW={x:800,y:450};
 export const at=(o,x,y,z=0)=>{o.position.set(x,-y,z);return o};
 export const proj=(x,y,z)=>{const k=D/(D-z);return{x:VW.x+(x-VW.x)*k,y:VW.y+(y-VW.y)*k,k}};
 export const unproj=(sx,sy,z)=>{const k=(D-z)/D;return{x:VW.x+(sx-VW.x)*k,y:VW.y+(sy-VW.y)*k}};
-function lens(){const n=20,f=26000,k=n/D;cam.position.set(VW.x,-VW.y,D);cam.rotation.set(0,0,0);cam.projectionMatrix.makePerspective((0-VW.x)*k,(W-VW.x)*k,VW.y*k,-(H-VW.y)*k,n,f);cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert()}
+export const jolt={x:0,y:0};
+function lens(){const n=20,f=26000,k=n/D;cam.position.set(VW.x,-VW.y,D);cam.rotation.set(0,0,0);cam.projectionMatrix.makePerspective((0-VW.x)*k,(W-VW.x)*k,VW.y*k,-(H-VW.y)*k,n,f);/* shake here, never with CSS: moving the canvas element froze the TV output for .27 s each time */cam.projectionMatrix.elements[8]+=jolt.x;cam.projectionMatrix.elements[9]+=jolt.y;cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert()}
 const hemi=new T.HemisphereLight('#ffffff','#8a7bb0',1.15),sun=new T.DirectionalLight('#fff4e0',2.1);
 export function initGfx(canvas,lite){rn=new T.WebGLRenderer({canvas,antialias:!lite,powerPreference:'high-performance',preserveDrawingBuffer:!!lite});rn.setPixelRatio(1);rn.setSize(canvas.width,canvas.height,false);rn.toneMapping=T.NeutralToneMapping;rn.toneMappingExposure=1.05;rn.shadowMap.enabled=!lite;rn.shadowMap.type=T.PCFSoftShadowMap;
  const pm=new T.PMREMGenerator(rn);scene.environment=pm.fromScene(new RoomEnvironment(),.04).texture;scene.environmentIntensity=.55;
